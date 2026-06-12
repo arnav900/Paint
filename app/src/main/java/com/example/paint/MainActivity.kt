@@ -46,12 +46,32 @@ class MainActivity : AppCompatActivity() {
                 showStrokeColorDialog()
                 true
             }
+            R.id.menu_item_3_undo -> {
+                drawingView.undoLastPath()
+                true
+            }
+            R.id.menu_item_4_save -> {
+                saveDrawing()
+                true
+            }
+            R.id.menu_item_5_open -> {
+                openFile()
+                true
+            }
             R.id.menu_item_6_exit -> {
                 finish()
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    private fun saveDrawing() {
+
+    }
+
+    private fun openFile() {
+
     }
 
     private fun showStrokeColorDialog() {

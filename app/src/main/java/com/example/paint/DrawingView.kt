@@ -10,6 +10,7 @@ import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
+import android.widget.Toast
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.toColorInt
 
@@ -102,6 +103,11 @@ class DrawingView(context: Context, attrs: AttributeSet): View(context, attrs) {
 
     internal fun getStrokeColor(): Int {
         return strokeColor
+    }
+
+    internal fun undoLastPath() {
+        if (!paths.isEmpty()) paths.removeAt(paths.size - 1)
+        invalidate()
     }
 
     internal inner class FingerPath(var strokeColor: Int, var strokeWidth: Float): Path() {
