@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="16dp"
+    android:gravity="center">
+
+    <TextView
+        android:gravity="center"
+        android:id="@+id/stroke_width_seek_bar_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        android:textColor="@color/white"
+        android:text="@string/stroke_width_seek_bar_default" />
+
+    <SeekBar
+        android:id="@+id/stroke_width_seek_bar"
+        android:layout_width="match_parent"
+        android:layout_margin="16dp"
+        android:layout_gravity="center"
+        android:max="30"
+        android:min="1"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Paint</string>
+    <string name="menu_item_1">Change stroke width</string>
+    <string name="menu_item_2">Change stroke colour</string>
+    <string name="menu_item_3">Undo</string>
+    <string name="menu_item_4">Save</string>
+    <string name="menu_item_5">Open</string>
+    <string name="menu_item_6">Exit</string>
+    <string name="stroke_width_seek_bar_default">20</string>
 </resources>

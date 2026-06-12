@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:title="@string/menu_item_1"
+        android:icon="@drawable/ic_brush_stroke_size"
+        android:id="@+id/menu_item_1_stroke_width"
+        app:showAsAction="ifRoom"/>
+    <item
+        android:title="@string/menu_item_2"
+        android:icon="@drawable/ic_brush_stroke_color"
+        android:id="@+id/menu_item_2_stroke_color"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_item_3_undo"
+        android:title="@string/menu_item_3"
+        android:icon="@drawable/ic_undo"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_item_4_save"
+        android:title="@string/menu_item_4"
+        android:icon="@drawable/ic_save"
+        app:showAsAction="ifRoom"/>
+    <item
+        android:id="@+id/menu_item_5_open"
+        android:title="@string/menu_item_5"
+        android:icon="@drawable/ic_open"
+        app:showAsAction="ifRoom"/>
+    <item
+        android:id="@+id/menu_item_6_exit"
+        android:title="@string/menu_item_6"
+        android:icon="@drawable/ic_exit"
+        app:showAsAction="ifRoom"/>
+
+</menu>
