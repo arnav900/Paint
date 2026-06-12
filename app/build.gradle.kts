@@ -30,7 +30,7 @@ android {
 }
 
 dependencies {
-    implementation("dev.sasikanth:colorsheet:1.0.1")
+    implementation(libs.colorsheet)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)

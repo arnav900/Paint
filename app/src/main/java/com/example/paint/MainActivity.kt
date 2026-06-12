@@ -2,6 +2,7 @@ package com.example.paint
 
 import android.app.Dialog
 import android.content.DialogInterface
+import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -13,11 +14,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
+import dev.sasikanth.colorsheet.ColorSheet
 
 class MainActivity : AppCompatActivity() {
     private lateinit var drawingView: DrawingView
-    //private lateinit var strokeWidthDialog: Dialog
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -55,7 +55,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showStrokeColorDialog() {
-        
+        val colorPresets = intArrayOf(
+            Color.BLACK, Color.RED, Color.GREEN, Color.BLUE,
+            Color.YELLOW, Color.CYAN, Color.MAGENTA, Color.DKGRAY
+        )
+
+        val colorSheet = ColorSheet()
+        colorSheet.colorPicker(colorPresets, drawingView.getStrokeColor()) {
+            drawingView.setStrokeColor(it)
+        }
+        colorSheet.show(supportFragmentManager)
     }
 
     private fun showStrokeWidthDialog() {

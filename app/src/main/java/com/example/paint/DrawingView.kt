@@ -11,6 +11,7 @@ import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.toColorInt
 
 class DrawingView(context: Context, attrs: AttributeSet): View(context, attrs) {
     private val paths = mutableListOf<FingerPath>()
@@ -55,7 +56,6 @@ class DrawingView(context: Context, attrs: AttributeSet): View(context, attrs) {
             MotionEvent.ACTION_DOWN -> {
                 drawPaint.color = strokeColor
                 drawPaint.strokeWidth = strokeWidth
-
                 drawPath.reset()
                 drawPath.moveTo(touchX!!, touchY!!)
             }
@@ -87,14 +87,29 @@ class DrawingView(context: Context, attrs: AttributeSet): View(context, attrs) {
     }
 
     internal fun setStrokeWidth(newStrokeWidth: Float) {
-        //strokeWidth = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, newStrokeWidth, resources.displayMetrics)
         strokeWidth = newStrokeWidth
-        //drawPaint.strokeWidth = strokeWidth
+        drawPaint.strokeWidth = strokeWidth
     }
 
     internal fun getStrokeWidth(): Float {
         return strokeWidth
     }
 
-    internal class FingerPath(val strokeColor: Int, val strokeWidth: Float): Path() {}
+    internal fun setStrokeColor(newStrokeColor: Int) {
+        strokeColor = newStrokeColor
+        drawPaint.color = strokeColor
+    }
+
+    internal fun getStrokeColor(): Int {
+        return strokeColor
+    }
+
+    internal inner class FingerPath(var strokeColor: Int, var strokeWidth: Float): Path() {
+        override fun reset() {
+            super.reset()
+            this.strokeColor = getStrokeColor()
+            this.strokeWidth = getStrokeWidth()
+
+        }
+    }
 }
