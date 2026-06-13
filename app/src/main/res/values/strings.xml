@@ -6,5 +6,6 @@
     <string name="menu_item_4">Save</string>
     <string name="menu_item_5">Open</string>
     <string name="menu_item_6">Exit</string>
+    <string name="filename">Filename</string>
     <string name="stroke_width_seek_bar_default">20</string>
 </resources>
